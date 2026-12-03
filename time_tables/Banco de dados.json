@@ -1,0 +1,12 @@
+{
+	"titulo": "Banco de dados",
+	"dias da semana": [
+		"Quarta-feira",
+		"Quinta-feira"
+	],
+	"turno": "Noturno",
+	"horarios": [
+		"19h20-20h10",
+		"20h10-21h10"
+	]
+}

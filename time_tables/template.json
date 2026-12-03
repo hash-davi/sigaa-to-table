@@ -1,0 +1,14 @@
+{
+	"titulo": "Template",
+	"dias da semana": [
+		"Quarta-feira",
+		"Sexta-feira"
+	],
+	"turno": "Matutino",
+	"horarios": [
+		"8h00-9h00",
+		"9h00-10h00"
+	],
+  "fundo": "#123456",
+  "conteudo": "#FFFFFF"
+}

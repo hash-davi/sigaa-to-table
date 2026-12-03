@@ -1,0 +1,75 @@
+#let stamps_path = "./src/modules/table_exporter/"
+#let class_data_path = "./time_tables/"
+
+#set text(font: "FantasqueSansM Nerd Font") // Set page global font
+
+#let class_info = json(class_data_path + "template.json") // Get class info from json
+
+#let n_to_day(n) = {
+  (
+    "Domingo",
+    "Segunda-feira",
+    "Terça-feira",
+    "Quarta-feira",
+    "Quinta-feira",
+    "Sexta-feira",
+    "Sábado",
+  ).at(n)
+}
+
+// Associate the class title to its date and time in the table
+#let time_stamps = json(stamps_path + "time_stamps.json").map((h) => {
+  (
+    h,
+    ..range(1, 7).map((n) => { 
+      if n_to_day(n) in class_info.at("dias da semana") and h in class_info.at("horarios") {
+        let background_color = rgb(class_info.at("fundo"))
+        let content_color = rgb(class_info.at("conteudo"))
+  
+        
+        table.cell(
+          text(class_info.at("titulo"), fill: content_color),
+          fill: background_color,
+          
+        )
+      } else {
+        table.cell("")
+      }
+    })
+  )
+})
+
+#set page(margin: 1.5cm) // Set page global margin value
+
+// Change font strength in header and key cells
+#show table.cell: cell => {
+  if cell.x == 0 or cell.y == 0 {
+    strong(cell)
+  } else {
+    cell
+  }
+}
+
+// #align(center)[= Aulas]
+
+#table(
+  columns: (1.2fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
+  align: center + horizon, // Centralizes cell's content vertical and horizontally
+  table.header(
+    [Horários],
+    [Segunda-feira],
+    [Terça-feira],
+    [Quarta-feira],
+    [Quinta-feira],
+    [Sexta-feira],
+    [Sábado],
+  ),
+  fill: (x, y) => {
+    if x == 0 or y == 0 {
+      blue.lighten(70%)
+    } else {
+      white
+    }
+  },
+  ..time_stamps.flatten()
+)
