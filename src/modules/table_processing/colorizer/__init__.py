@@ -1,1 +1,1 @@
-from . import colorizer
+# from . import colorizer

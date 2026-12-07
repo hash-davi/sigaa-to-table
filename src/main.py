@@ -1,5 +1,5 @@
-from modules.table_processing.exporter import exporter
-from modules.table_processing.extractor import extractor
+from table_processing.converter import converter
+from table_processing.extractor import extractor
 
 output = "../time_tables/"
 
