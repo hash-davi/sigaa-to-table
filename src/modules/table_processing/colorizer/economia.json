@@ -8,7 +8,5 @@
 	"horarios": [
 		"8h00-9h00",
 		"9h00-10h00"
-	],
-	"fundo": "#f37553",
-	"conteudo": "#dff9f3"
+	]
 }

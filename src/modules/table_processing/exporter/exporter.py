@@ -1,7 +1,10 @@
 import json
+import pathlib
+
+current_path = pathlib.Path(__file__).parent
 
 
-def to_json(table: dict, path: str = "./"):
+def to_json(table: dict, path: str = str(current_path)):
     with open(f"{path}{table['titulo']}.json", "w") as table_json:
         try:
             json.dump(table, table_json, indent="\t")
