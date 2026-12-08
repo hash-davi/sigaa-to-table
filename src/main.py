@@ -3,7 +3,7 @@ from modules.card_handling.extractor import extractor
 from modules.card_handling.colorizer import colorizer
 from modules.card_handling.exporter import exporter
 
-from modules.pdf_extraction.table_extractor import table_extractor
+from modules.pdf_extracting.table_extractor import table_extractor
 
 output = "../time_tables/"
 
@@ -17,11 +17,11 @@ def main():
     # print(converter.dict_to_jsonstr(class_info))
 
     raw_cardlist = table_extractor.from_sigaa_atestado_de_matricula(
-        "./modules/pdf_extraction/table_extractor/sigaa.pdf"
+        "./modules/pdf_extracting/table_extractor/sigaa.pdf"
     )
     f_cardcollection = extractor.from_cardlist(raw_cardlist)
     for c in f_cardcollection:
-        exporter.cardlist_to_zip(c, "./")
+        exporter.cardlist_to_zip(c, "./horario")
 
 
 if __name__ == "__main__":

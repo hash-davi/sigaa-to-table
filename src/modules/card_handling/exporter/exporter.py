@@ -13,7 +13,7 @@ def to_json(table: dict, path: str = str(current_path)):
 def cardlist_to_zip(
     cardlist: list[dict], output_path: str = str(current_path / "cards")
 ):
-    workpath = pathlib.Path(output_path)
+    workpath = pathlib.Path(output_path) / "cards"
 
     if not workpath.exists():
         workpath.mkdir()
@@ -22,6 +22,8 @@ def cardlist_to_zip(
         to_json(card, str(workpath))
 
     shutil.make_archive(str(workpath), "zip", str(workpath))
+
+    # DANGEROUS
     shutil.rmtree(str(workpath), ignore_errors=False)
 
 
