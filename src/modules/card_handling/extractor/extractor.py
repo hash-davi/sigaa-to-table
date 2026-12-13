@@ -52,8 +52,10 @@ def from_cardlist(card_list: list[dict]) -> list[list[dict]]:
 
     for card in card_list:
         fcard = from_list(card["codes"], card["title"])
+        print("fcard: ", fcard)
         formatted_cards.append(fcard)
 
+    print("\nformatted_cards: ", formatted_cards)
     return formatted_cards
 
 

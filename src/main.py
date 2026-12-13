@@ -20,8 +20,11 @@ def main():
         "./modules/pdf_extracting/table_extractor/sigaa.pdf"
     )
     f_cardcollection = extractor.from_cardlist(raw_cardlist)
-    for c in f_cardcollection:
-        exporter.cardlist_to_zip(c, "./horario")
+    exporter.cardcollection_to_zip(f_cardcollection, "./")
+    # print()
+    # for c in f_cardcollection:
+    #     print("c: ", c)
+    #     exporter.cardlist_to_zip(c, "./")
 
 
 if __name__ == "__main__":

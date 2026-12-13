@@ -35,7 +35,7 @@ def from_sigaa_atestado_de_matricula(path: str) -> list[dict]:
     for i in range(len(titlelist)):
         tititups.append({"title": titlelist[i], "codes": codelist[i]})
 
-    # print(tititups)
+    print(tititups, end="\n-------------\n")
     return tititups
 
 

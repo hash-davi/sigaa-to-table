@@ -27,6 +27,26 @@ def cardlist_to_zip(
     shutil.rmtree(str(workpath), ignore_errors=False)
 
 
+def cardcollection_to_zip(
+    cardcollecion: list[list[dict]], output_path: str = str(current_path / "cards")
+):
+    workpath = pathlib.Path(output_path) / "cards"
+
+    if not workpath.exists():
+        workpath.mkdir()
+
+    print()
+    for cardlist in cardcollecion:
+        for card in cardlist:
+            print("card:", card)
+            to_json(card, str(workpath))
+
+    shutil.make_archive(str(workpath), "zip", str(workpath))
+
+    # DANGEROUS
+    # shutil.rmtree(str(workpath), ignore_errors=False)
+
+
 # cardlist_to_zip(
 #     [
 #         {
