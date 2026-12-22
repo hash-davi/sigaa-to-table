@@ -4,6 +4,8 @@ import zipfile
 import random
 import json
 
+from modules.core.card.card import Card
+
 current_path = pathlib.Path(__file__).parent
 colors_path = current_path / "colors.json"
 
@@ -29,11 +31,10 @@ def generate_color_pair(
     return color_pair
 
 
-def dict_to_dict(
-    table: dict, color_pair: tuple[str, str] = ("#f37553", "#dff9f3")
-) -> dict:
+def colorize(table: Card, color_pair: tuple[str, str] = ("#f37553", "#dff9f3")) -> Card:
 
-    table["fundo"], table["conteudo"] = color_pair
+    # table["fundo"], table["conteudo"] = color_pair
+    table.bg, table.fg = color_pair
 
     return table
 
@@ -65,7 +66,7 @@ def zip_to_list(path_to_zip: str) -> list[dict]:
 
                 color_pair = generate_color_pair(colors, used_backgrounds)
 
-                colorized = dict_to_dict(current_table, color_pair)
+                colorized = colorize(current_table, color_pair)
 
                 colored_tables.append(colorized)
 
