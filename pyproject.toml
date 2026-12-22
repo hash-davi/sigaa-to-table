@@ -4,4 +4,16 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "pandas>=3.1.2",
+    "pdfplumber>=0.11.11",
+    "setuptools>=84.2.1",
+]
+
+[build-system]
+requires = ["setuptools>=84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[tools.setuptools.packages.find]
+where = ["./src/modules/"]
+include = ["*"]
