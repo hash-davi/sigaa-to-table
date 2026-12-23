@@ -1,9 +1,10 @@
-#let stamps_path = "./src/modules/table_exporter/"
+#let stamps_path = "./src/modules/card_handling/exporter/"
 #let class_data_path = "./time_tables/"
 
 #set text(font: "FantasqueSansM Nerd Font") // Set page global font
 
-#let class_info = json(class_data_path + "template.json") // Get class info from json
+#let class_info = json(class_data_path + "cards.json") // Get class info from json
+#let table_info = 
 
 #let n_to_day(n) = {
   (
@@ -22,13 +23,13 @@
   (
     h,
     ..range(1, 7).map((n) => { 
-      if n_to_day(n) in class_info.at("dias da semana") and h in class_info.at("horarios") {
-        let background_color = rgb(class_info.at("fundo"))
-        let content_color = rgb(class_info.at("conteudo"))
+      if n_to_day(n) in class_info.at("days_week") and h in class_info.at("times") {
+        let background_color = rgb(class_info.at("bg"))
+        let content_color = rgb(class_info.at("fg"))
   
         
         table.cell(
-          text(class_info.at("titulo"), fill: content_color),
+          text(class_info.at("title"), fill: content_color),
           fill: background_color,
           
         )

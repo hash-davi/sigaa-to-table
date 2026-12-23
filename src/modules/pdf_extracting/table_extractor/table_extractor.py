@@ -4,6 +4,8 @@ import pandas as pd
 
 current_path = pathlib.Path(__file__).parent
 
+print("Imported table_extractor module\n")
+
 
 def from_sigaa_atestado_de_matricula(path: str) -> list[dict]:
     tititups: list[dict] = []
@@ -73,4 +75,4 @@ def from_sigaa_atestado_de_matricula(path: str) -> list[dict]:
     return tititups
 
 
-from_sigaa_atestado_de_matricula(str(current_path / "sigaa.pdf"))
+# from_sigaa_atestado_de_matricula(str(current_path / "sigaa.pdf"))

@@ -1,14 +1,14 @@
 {
-	"titulo": "Template",
-	"dias da semana": [
+	"title": "Template",
+	"days_week": [
 		"Quarta-feira",
 		"Sexta-feira"
 	],
-	"turno": "Matutino",
-	"horarios": [
+	"shift": "Matutino",
+	"times": [
 		"8h00-9h00",
 		"9h00-10h00"
 	],
-  "fundo": "#123456",
-  "conteudo": "#FFFFFF"
+  "bg": "#123456",
+  "fg": "#FFFFFF"
 }
