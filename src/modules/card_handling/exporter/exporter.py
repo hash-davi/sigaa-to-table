@@ -3,6 +3,7 @@ import pathlib
 import shutil
 import tempfile
 import logging
+import itertools
 
 from modules.core.card.card import Card
 from modules.card_handling.converter import converter
@@ -52,7 +53,7 @@ def cardlist_to_zip(cardlist: list[Card], output_path: str = str(current_path)):
 # )
 
 
-def cardcollection_to_zip(
+def cardtable_to_zip(
     cardcollecion: list[list[Card]], output_path: str = str(current_path)
 ):
     folder_name = "cards"
@@ -67,19 +68,20 @@ def cardcollection_to_zip(
         shutil.make_archive(str(workpath), "zip", tmp_dir)
 
 
-def cardcollection_to_jsontable(
+def cardtable_to_jsontable(
     cardcollecion: list[list[Card]], output_path: str = str(current_path)
 ):
     filename = "cards"
     workpath = output_path + f"{filename}.json"
 
-    dictcollection = converter.cardcollection_to_dictcollection(cardcollecion)
+    dictcollection = converter.cardtable_to_dictcollection(cardcollecion)
+    dictlist = list(itertools.chain.from_iterable(dictcollection))
 
     with open(workpath, "w") as jsontable:
-        json.dump(dictcollection, jsontable)
+        json.dump(dictlist, jsontable)
 
 
-# cardcollection_to_zip(
+# cardtable_to_zip(
 #     [
 #         [
 #             Card(

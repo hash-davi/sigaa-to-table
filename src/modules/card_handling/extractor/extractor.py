@@ -48,23 +48,23 @@ def list_to_classcards(time_codes: list[str], title: str) -> list[Card]:
     return classcards
 
 
-def dict_to_cardcollection(info_list: list[dict]) -> list[list[Card]]:
+def dict_to_cardtable(info_list: list[dict]) -> list[list[Card]]:
     if not info_list:
         raise ValueError("List of cards must have at least one value")
 
-    cardcollection: list[list[Card]] = []
+    cardtable: list[list[Card]] = []
 
     for info in info_list:
         classcards = list_to_classcards(info["codes"], info["title"])
         print("fcard: ", classcards)
-        cardcollection.append(classcards)
+        cardtable.append(classcards)
 
-    print("\ncardcollection: ", cardcollection)
-    return cardcollection
+    print("\ncardtable: ", cardtable)
+    return cardtable
 
 
 #
-# for cardlist in dict_to_cardcollection(
+# for cardlist in dict_to_cardtable(
 #     [
 #         {"title": "n", "codes": ["45N23", "23M23"]},
 #         {"title": "m", "codes": ["23M23", "45N23"]},

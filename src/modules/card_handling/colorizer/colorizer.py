@@ -1,17 +1,19 @@
-import re
-import pathlib
-import zipfile
-import random
-import json
-
 from modules.core.card.card import Card
 from modules.card_handling.converter import converter
+
+import json
+import pathlib
+import random
+import re
+import zipfile
+
 
 current_path = pathlib.Path(__file__).parent
 colors_path = current_path / "colors.json"
 
 with open(colors_path) as colors_file:
     default_colors: dict = json.load(colors_file)
+
 
 print("Imported exporter module\n")
 
@@ -20,8 +22,11 @@ if not colors_path.exists():
 
 
 def generate_color_pair(
-    colors: dict[str, str] = default_colors, used_backs: set[str] = set()
+    colors: dict[str, str] = default_colors, used_backs: set[str] | None = None
 ) -> tuple[str, str]:
+    if used_backs is None:
+        used_backs = set()
+
     rand = random.Random()
     color_names = list(colors.keys())
 
@@ -30,9 +35,11 @@ def generate_color_pair(
     color_pair = colors[random_color][0], colors[random_color][1]
 
     wait_cnt = 0
-    while color_pair[0] in used_backs or wait_cnt == len(color_names):
+    while color_pair[0] in used_backs and wait_cnt < len(color_names):
         color_pair = colors[random_color][0], colors[random_color][1]
         wait_cnt += 1
+
+    used_backs.add(color_pair[0])
 
     return color_pair
 
@@ -75,18 +82,18 @@ def colorize_cardlist(cardlist: list[Card], color_pair: tuple[str, str]) -> list
     return colorized_cardlist
 
 
-def colorize_cardcollection(
-    cardcollection: list[list[Card]], colors: dict[str, str] = default_colors
+def colorize_cardtable(
+    cardtable: list[list[Card]], colors: dict[str, str] = default_colors
 ) -> list[list[Card]]:
-    colorized_cardcollection = cardcollection.copy()
+    colorized_cardtable = cardtable.copy()
     used_backgrounds: set[str] = set()
 
-    for i, cardlist in enumerate(cardcollection):
+    for i, cardlist in enumerate(cardtable):
         color_pair = generate_color_pair(colors, used_backgrounds)
 
-        colorized_cardcollection[i] = colorize_cardlist(cardlist, color_pair)
+        colorized_cardtable[i] = colorize_cardlist(cardlist, color_pair)
 
-    return colorized_cardcollection
+    return colorized_cardtable
 
 
 def zip_to_dictlist(

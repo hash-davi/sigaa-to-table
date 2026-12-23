@@ -4,7 +4,6 @@
 #set text(font: "FantasqueSansM Nerd Font") // Set page global font
 
 #let class_info = json(class_data_path + "cards.json") // Get class info from json
-#let table_info = 
 
 #let n_to_day(n) = {
   (
@@ -19,26 +18,28 @@
 }
 
 // Associate the class title to its date and time in the table
-#let time_stamps = json(stamps_path + "time_stamps.json").map((h) => {
+#let time_stamps = json(stamps_path + "time_stamps.json").map(h => {
   (
     h,
-    ..range(1, 7).map((n) => { 
-      if n_to_day(n) in class_info.at("days_week") and h in class_info.at("times") {
-        let background_color = rgb(class_info.at("bg"))
-        let content_color = rgb(class_info.at("fg"))
-  
-        
-        table.cell(
-          text(class_info.at("title"), fill: content_color),
-          fill: background_color,
-          
-        )
-      } else {
-        table.cell("")
+    ..range(1, 7).map(n => {
+      for class in class_info {
+        if (
+          n_to_day(n) in class.at("days_week") and h in class.at("times")
+        ) {
+          let background_color = rgb(class.at("bg"))
+          let content_color = rgb(class.at("fg"))
+
+          table.cell(
+            text(class.at("title"), fill: content_color),
+            fill: background_color,
+          )
+        }
       }
-    })
+    }),
   )
 })
+
+// #panic(repr(time_stamps))
 
 #set page(margin: 1.5cm) // Set page global margin value
 
@@ -55,7 +56,8 @@
 
 #table(
   columns: (1.2fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
-  align: center + horizon, // Centralizes cell's content vertical and horizontally
+  align: center + horizon,
+  // Centralizes cell's content vertical and horizontally
   table.header(
     [Horários],
     [Segunda-feira],
@@ -72,5 +74,5 @@
       white
     }
   },
-  ..time_stamps.flatten()
+  ..time_stamps.flatten(),
 )

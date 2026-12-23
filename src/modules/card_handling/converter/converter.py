@@ -22,10 +22,10 @@ def cardlist_to_dictlist(cardlist: list[Card]) -> list[dict]:
     return list(map(lambda card: card.__dict__, cardlist.copy()))
 
 
-def cardcollection_to_dictcollection(
-    cardcollection: list[list[Card]],
+def cardtable_to_dictcollection(
+    cardtable: list[list[Card]],
 ) -> list[list[dict]]:
-    return list(map(cardlist_to_dictlist, cardcollection.copy()))
+    return list(map(cardlist_to_dictlist, cardtable.copy()))
 
 
 # for d in dictlist_to_cardlist(
