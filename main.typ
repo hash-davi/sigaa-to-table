@@ -1,9 +1,11 @@
-#let stamps_path = "./src/modules/card_handling/exporter/"
-#let class_data_path = "./time_tables/"
+#import "./src/paths.typ": stamps_path, class_data_path
+#import "./src/font.typ": chosen_font
+#import "./src/variables.typ": jsontable
 
-#set text(font: "FantasqueSansM Nerd Font") // Set page global font
+#set text(font: chosen_font) // Set page global font
+#set page(margin: 1.5cm) // Set page global margin value
 
-#let class_info = json(class_data_path + "cards.json") // Get class info from json
+#let class_info = json(class_data_path + jsontable) // Get class info from json
 
 #let n_to_day(n) = {
   (
@@ -40,8 +42,6 @@
 })
 
 // #panic(repr(time_stamps))
-
-#set page(margin: 1.5cm) // Set page global margin value
 
 // Change font strength in header and key cells
 #show table.cell: cell => {

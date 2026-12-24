@@ -1,0 +1,1 @@
+#let jsontable = "cards.json"

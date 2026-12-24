@@ -1,3 +1,4 @@
+import pathlib
 from modules.card_handling.colorizer import colorizer
 from modules.card_handling.exporter import exporter
 from modules.card_handling.extractor import extractor
@@ -5,6 +6,8 @@ from modules.card_handling.extractor import extractor
 from modules.pdf_extracting.table_extractor import table_extractor
 
 import typst
+
+output_path = pathlib.Path("./out/")
 
 
 def main():
@@ -14,7 +17,7 @@ def main():
 
     exporter.cardtable_to_jsontable(colorized_cardtable, "./time_tables/")
 
-    typst.compile("./main.typ", "./out/main.pdf")
+    typst.compile("./main.typ", str(output_path / "main.pdf"))
 
 
 if __name__ == "__main__":
