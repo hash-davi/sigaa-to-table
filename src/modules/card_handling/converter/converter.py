@@ -19,7 +19,7 @@ def dictlist_to_cardlist(dictlist: list[dict]) -> list[Card]:
 
 
 def cardlist_to_dictlist(cardlist: list[Card]) -> list[dict]:
-    return list(map(lambda card: card.__dict__, cardlist.copy()))
+    return [card.__dict__ for card in cardlist]
 
 
 def cardtable_to_dictcollection(

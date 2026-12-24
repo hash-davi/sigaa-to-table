@@ -4,7 +4,6 @@ from modules.card_handling.converter import converter
 import json
 import pathlib
 import random
-import re
 import zipfile
 
 
@@ -123,9 +122,3 @@ def zip_to_cardlist(path_to_zip: str) -> list[Card]:
     colored_cards = converter.dictlist_to_cardlist(colored_dicts)
 
     return colored_cards
-
-
-def get_filename(abspath: str) -> str:
-    return list(filter(lambda x: x != "", re.split(r"(\w+|/+)/(\w+).(\w+)", abspath)))[
-        -2
-    ]

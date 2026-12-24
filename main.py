@@ -1,10 +1,10 @@
-import pathlib
 from modules.card_handling.colorizer import colorizer
 from modules.card_handling.exporter import exporter
 from modules.card_handling.extractor import extractor
 
 from modules.pdf_extracting.table_extractor import table_extractor
 
+import pathlib
 import typst
 
 output_path = pathlib.Path("./out/")

@@ -29,7 +29,7 @@ def card_to_json(table: Card, path: str = str(current_path)):
     output_dir = pathlib.Path(path)
 
     if output_dir.is_dir():
-        files = list(map(lambda x: x.name, output_dir.iterdir()))
+        files = [x.name for x in output_dir.iterdir()]
 
         if filename + ".json" in files:
             filename += f" ({files.count(filename + '.json')})"

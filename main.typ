@@ -1,6 +1,6 @@
 #import "./src/paths.typ": stamps_path, class_data_path
 #import "./src/font.typ": chosen_font
-#import "./src/variables.typ": jsontable
+#import "./src/variables.typ": jsontable, stampsjson
 
 #set text(font: chosen_font) // Set page global font
 #set page(margin: 1.5cm) // Set page global margin value
@@ -20,7 +20,7 @@
 }
 
 // Associate the class title to its date and time in the table
-#let time_stamps = json(stamps_path + "time_stamps.json").map(h => {
+#let time_stamps = json(stamps_path + stampsjson).map(h => {
   (
     h,
     ..range(1, 7).map(n => {
