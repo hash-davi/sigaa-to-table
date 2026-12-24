@@ -72,7 +72,7 @@ def cardtable_to_jsontable(
     cardcollecion: list[list[Card]], output_path: str = str(current_path)
 ):
     filename = "cards"
-    workpath = output_path + f"{filename}.json"
+    workpath = output_path + f"/{filename}.json"
 
     dictcollection = converter.cardtable_to_dictcollection(cardcollecion)
     dictlist = list(itertools.chain.from_iterable(dictcollection))
