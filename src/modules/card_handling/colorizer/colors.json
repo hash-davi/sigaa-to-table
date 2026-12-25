@@ -1,8 +1,13 @@
 {
-  "azul-profundo": ["#1c2232", "#dff9f3"],
-  "roxo-escuro": ["#3c182e", "#dff9f3"],
-  "verde-escuro": ["#203816", "#dff9f3"],
-  "salmao": ["#f37553", "#dff9f3"],
-  "verde-alga": ["#244d57", "#dff9f3"],
-  "amarelo-mostarda": ["#ffb543", "#ffffff"]
+  "space-indigo": ["#2b2d42", "#ffffff"],
+  "canary-yellow": ["#f4f482", "#000000"],
+  "grafite": ["#2a2b2a", "#ffffff"],
+  "tangerine-dream": ["#efa48b", "#000000"],
+  "celadon": ["#a0e8af", "#000000"],
+  "golden-pollen": ["#ffcf56", "#000000"],
+  "stormy-teal": ["#046865", "#ffffff"],
+  "watermelon": ["#ee4266", "#ffffff"],
+  "hot-fuchsia": ["#ff1053", "#ffffff"],
+  "dusty-grape": ["#6c6ea0", "#ffffff"],
+  "midnight-violet": ["#2c0e37", "#ffffff"]
 }

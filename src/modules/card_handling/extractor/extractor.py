@@ -1,6 +1,6 @@
-import re
 import json
 import pathlib
+import re
 
 from modules.core.card.card import Card
 
@@ -56,19 +56,17 @@ def dict_to_cardtable(info_list: list[dict]) -> list[list[Card]]:
 
     for info in info_list:
         classcards = list_to_classcards(info["codes"], info["title"])
-        print("fcard: ", classcards)
         cardtable.append(classcards)
 
-    print("\ncardtable: ", cardtable)
     return cardtable
 
 
-#
-# for cardlist in dict_to_cardtable(
-#     [
-#         {"title": "n", "codes": ["45N23", "23M23"]},
-#         {"title": "m", "codes": ["23M23", "45N23"]},
-#     ]
-# ):
-#     for card in cardlist:
-#         print(card)
+if __name__ == "__main__":
+    for cardlist in dict_to_cardtable(
+        [
+            {"title": "n", "codes": ["45N23", "23M23"]},
+            {"title": "m", "codes": ["23M23", "45N23"]},
+        ]
+    ):
+        for card in cardlist:
+            print(card)

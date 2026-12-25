@@ -1,24 +1,18 @@
+import itertools
 import json
+import logging
 import pathlib
 import shutil
 import tempfile
-import logging
-import itertools
 
 from modules.core.card.card import Card
 from modules.card_handling.converter import converter
+from modules.util.definitions import terminal_handler
 
 current_path = pathlib.Path(__file__).parent
 
 exp_logger = logging.getLogger(__name__)
 exp_logger.setLevel(logging.DEBUG)
-
-terminal_handler = logging.StreamHandler()
-terminal_formatter = logging.Formatter(
-    "{asctime} - {levelname}: {message}", style="{", datefmt="%d-%m-%Y %H:%M:%S"
-)
-terminal_handler.setFormatter(terminal_formatter)
-
 exp_logger.addHandler(terminal_handler)
 
 exp_logger.info("Imported exporter module")
@@ -48,19 +42,12 @@ def cardlist_to_zip(cardlist: list[Card], output_path: str = str(current_path)):
         shutil.make_archive(str(workpath), "zip", tmp_dir)
 
 
-# cardlist_to_zip(
-#     [Card({"title": "t", "shift": "s", "days_week": ["a", "b"], "times": ["a", "b"]})]
-# )
-
-
-def cardtable_to_zip(
-    cardcollecion: list[list[Card]], output_path: str = str(current_path)
-):
+def cardtable_to_zip(cardtable: list[list[Card]], output_path: str = str(current_path)):
     folder_name = "cards"
     workpath = pathlib.Path(output_path) / folder_name
 
     with tempfile.TemporaryDirectory() as tmp_dir:
-        for cardlist in cardcollecion:
+        for cardlist in cardtable:
             for card in cardlist:
                 print("card:", card)
                 card_to_json(card, tmp_dir)
@@ -69,55 +56,28 @@ def cardtable_to_zip(
 
 
 def cardtable_to_jsontable(
-    cardcollecion: list[list[Card]], output_path: str = str(current_path)
+    cardtable: list[list[Card]], output_path: str = str(current_path)
 ):
     filename = "cards"
     workpath = output_path + f"/{filename}.json"
 
-    dictcollection = converter.cardtable_to_dictcollection(cardcollecion)
+    exp_logger.info(f"{'-' * 20}")
+    exp_logger.info(f"Output path is set to {workpath}")
+
+    exp_logger.info("Converting cardtable to dicttable...")
+    dictcollection = converter.cardtable_to_dictcollection(cardtable)
+    exp_logger.info("Convertion succeded")
+    exp_logger.info(f"dicttable obtained: {dictcollection}\n")
+
+    exp_logger.info("Flattening dicttable...")
     dictlist = list(itertools.chain.from_iterable(dictcollection))
+    exp_logger.info("Flattening succeded")
 
-    with open(workpath, "w") as jsontable:
-        json.dump(dictlist, jsontable)
-
-
-# cardtable_to_zip(
-#     [
-#         [
-#             Card(
-#                 {
-#                     "title": "t",
-#                     "shift": "s",
-#                     "days_week": ["a", "b"],
-#                     "times": ["a", "b"],
-#                 }
-#             ),
-#             Card(
-#                 {
-#                     "title": "t",
-#                     "shift": "n",
-#                     "days_week": ["c", "d"],
-#                     "times": ["c", "d"],
-#                 }
-#             ),
-#         ]
-#     ]
-# )
-
-# cardlist_to_zip(
-#     [
-#         {
-#             "titulo": "a",
-#             "turno": "m",
-#             "dias da semana": ["1", "2"],
-#             "horarios": ["1", "2"],
-#         },
-#         {
-#             "titulo": "b",
-#             "turno": "n",
-#             "dias da semana": ["1", "2"],
-#             "horarios": ["1", "2"],
-#         },
-#     ],
-#     "../../../../time_tables/teste",
-# )
+    try:
+        exp_logger.info("Creating jsontable...")
+        with open(workpath, "w") as jsontable:
+            json.dump(dictlist, jsontable)
+        exp_logger.info("jsontable creation succeded")
+    except Exception:
+        exp_logger.exception("jsontable was not created\nError message follows:")
+    exp_logger.info(f"{'-' * 20}\n")
