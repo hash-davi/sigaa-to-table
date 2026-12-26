@@ -1,63 +1,43 @@
-import logging
 import pathlib
 import pdfplumber
-import pandas as pd
+import polars as pl
 
-from util.definitions import terminal_handler
+from util import generators
 
 current_path = pathlib.Path(__file__).parent
 
-tabex_logger = logging.getLogger(__name__)
-tabex_logger.setLevel(logging.DEBUG)
-tabex_logger.addHandler(terminal_handler)
+tabex_logger = generators.terminal_logger(__name__)
 
 tabex_logger.info("Imported table_extractor module\n")
 
 
 def from_sigaa_atestado_de_matricula(path: str) -> list[dict]:
-    tititups: list[dict] = []
-
-    titlelist: list[str] = []
-    codelist: list[list[str]] = []
-
     table = _loadtable(path)
     tabex_logger.info(f"{'-' * 10}\n")
 
     tabex_logger.info("Creating DataFrame from extracted table...")
-    tabledf = pd.DataFrame(
-        table[1:], columns=table[0]
-    )  # Create DataFrame out of extracted table
+    tabledf = pl.DataFrame(table[1:], list(map(str, table[0])), orient="row")
+    tabex_logger.info(f"DataFrame: {tabledf}\n")
 
     tabex_logger.info("Droping unnecessary columns...")
-    tabledf = tabledf.drop(
-        ["Cód.", "Turma", "Status"], axis=1
-    )  # Drop unnecessary columns from DataFrame
+    for column in ["Cód.", "Turma", "Status"]:
+        dropped = tabledf.drop_in_place(column)
+        tabex_logger.info(f"Dropped column: {dropped}")
 
     tabex_logger.info("Extracting discipline titles from DataFrame...")
-    for i, title in enumerate(tabledf["Componentes Curriculares/Docentes"]):
-        ftitle: str = _format_title(title)
-        tabex_logger.info(f"Title {i}: {ftitle}")
-
-        titlelist.append(ftitle)
+    titlelist = _get_titlelist(tabledf["Componentes Curriculares/Docentes"])
     tabex_logger.info(f"{'-' * 10}\n")
 
     tabex_logger.info("Extracting time codes from DataFrame...")
-    for i, t in enumerate(tabledf["Horário"]):
-        codes = t.split(" ")[:-2]
-        tabex_logger.info(f"Time codes {i}: {codes}")
-
-        codelist.append(codes)
+    codelist = _get_codelist(tabledf["Horário"])
     tabex_logger.info(f"{'-' * 10}\n")
 
     tabex_logger.info("Converting extracted info to list of dicts...")
-    for i in range(len(titlelist)):
-        curr_dict = {"title": titlelist[i], "codes": codelist[i]}
-        tititups.append(curr_dict)
-        tabex_logger.info(f"Dict {i}: {curr_dict}")
+    tititups = _get_tititups(titlelist, codelist)
     tabex_logger.info(f"{'-' * 10}\n")
 
     tabex_logger.info("Info loaded successfully")
-    tabex_logger.info(f"List obtained: {tititups}")
+    tabex_logger.info(f"Info list obtained: {tititups}")
     tabex_logger.info(f"{'-' * 20}\n")
 
     return tititups
@@ -95,4 +75,37 @@ def _loadtable(path: str) -> list[list[str | None]]:
     return table
 
 
-# from_sigaa_atestado_de_matricula(str(current_path / "sigaa.pdf"))
+def _get_titlelist(classtitles: pl.Series) -> list[str]:
+    titles: list[str] = []
+    for i, title in enumerate(classtitles):
+        ftitle: str = _format_title(title)
+        tabex_logger.info(f"Title {i}: {ftitle}")
+
+        titles.append(ftitle)
+
+    return titles
+
+
+def _get_codelist(classcodes: pl.Series) -> list[list[str]]:
+    codelist: list[list[str]] = []
+    for i, t in enumerate(classcodes):
+        codes = t.split(" ")[:-2]
+        tabex_logger.info(f"Time codes {i}: {codes}")
+
+        codelist.append(codes)
+
+    return codelist
+
+
+def _get_tititups(titlelist: list[str], codelist: list[list[str]]) -> list[dict]:
+    tititups: list[dict] = []
+    for i in range(len(titlelist)):
+        curr_dict = {"title": titlelist[i], "codes": codelist[i]}
+        tititups.append(curr_dict)
+        tabex_logger.info(f"Dict {i}: {curr_dict}")
+
+    return tititups
+
+
+if __name__ == "__main__":
+    from_sigaa_atestado_de_matricula(str(current_path / "sigaa.pdf"))
