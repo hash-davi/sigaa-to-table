@@ -18,7 +18,7 @@ exp_logger.addHandler(terminal_handler)
 exp_logger.info("Imported exporter module")
 
 
-def card_to_json(table: Card, path: str = str(current_path)):
+def card_to_json(table: Card, path: str = str(current_path)) -> str:
     filename = table.title
     output_dir = pathlib.Path(path)
 
@@ -28,11 +28,15 @@ def card_to_json(table: Card, path: str = str(current_path)):
         if filename + ".json" in files:
             filename += f" ({files.count(filename + '.json')})"
 
-    with open(f"{path}/{filename}.json", "w") as table_json:
+    output_path = f"{output_dir / filename}.json"
+
+    with open(output_path, "w") as table_json:
         json.dump(table.__dict__, table_json, indent="\t")
 
+    return output_path
 
-def cardlist_to_zip(cardlist: list[Card], output_path: str = str(current_path)):
+
+def cardlist_to_zip(cardlist: list[Card], output_path: str = str(current_path)) -> str:
     workpath = pathlib.Path(output_path) / "cards"
 
     with tempfile.TemporaryDirectory() as tmp_dir:
@@ -41,8 +45,12 @@ def cardlist_to_zip(cardlist: list[Card], output_path: str = str(current_path)):
 
         shutil.make_archive(str(workpath), "zip", tmp_dir)
 
+    return str(workpath) + ".zip"
 
-def cardtable_to_zip(cardtable: list[list[Card]], output_path: str = str(current_path)):
+
+def cardtable_to_zip(
+    cardtable: list[list[Card]], output_path: str = str(current_path)
+) -> str:
     folder_name = "cards"
     workpath = pathlib.Path(output_path) / folder_name
 
@@ -54,10 +62,12 @@ def cardtable_to_zip(cardtable: list[list[Card]], output_path: str = str(current
 
         shutil.make_archive(str(workpath), "zip", tmp_dir)
 
+    return str(workpath) + ".zip"
+
 
 def cardtable_to_jsontable(
     cardtable: list[list[Card]], output_path: str = str(current_path)
-):
+) -> str | None:
     filename = "cards"
     workpath = output_path + f"/{filename}.json"
 
@@ -78,6 +88,8 @@ def cardtable_to_jsontable(
         with open(workpath, "w") as jsontable:
             json.dump(dictlist, jsontable)
         exp_logger.info("jsontable creation succeded")
+
+        return workpath
     except Exception:
         exp_logger.exception("jsontable was not created\nError message follows:")
     exp_logger.info(f"{'-' * 20}\n")
