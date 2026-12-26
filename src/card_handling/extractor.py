@@ -1,10 +1,8 @@
 import json
-import pathlib
 import re
 
-from modules.core.card.card import Card
-
-current_path = pathlib.Path(__file__).parent
+from core.card import Card
+from util.definitions import DATA_PATH
 
 
 def to_card(time_code: str, title: str) -> Card:
@@ -14,18 +12,18 @@ def to_card(time_code: str, title: str) -> Card:
         filter(lambda x: x != "", re.split(r"([1-7]+)([A-Z])([0-9]+)", time_code))
     )
 
-    with open(f"{current_path / 'days_of_the_week.json'}", "r") as days_file:
+    with open(f"{DATA_PATH / 'days_of_the_week.json'}", "r") as days_file:
         days_of_the_week = json.loads(days_file.read())
 
         for day in code_info[0]:
             card_info["days_week"].append(days_of_the_week[day])
 
-    with open(f"{current_path / 'shifts.json'}", "r") as shifts_file:
+    with open(f"{DATA_PATH / 'shifts.json'}", "r") as shifts_file:
         shifts = json.loads(shifts_file.read())
 
         card_info["shift"] = shifts[code_info[1]]
 
-    with open(f"{current_path / 'class_times.json'}", "r") as class_times_file:
+    with open(f"{DATA_PATH / 'class_times.json'}", "r") as class_times_file:
         class_times = json.loads(class_times_file.read())
 
         for tm in code_info[2]:

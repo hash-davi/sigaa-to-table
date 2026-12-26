@@ -10,8 +10,8 @@ class Card:
     def __init__(self, attr_dict: dict):
         self.bg = "#f37553"
         self.fg = "#dff9f3"
-        for key in attr_dict:
-            self.__setattr__(key, attr_dict[key])
+        for key, val in attr_dict.items():
+            self.__setattr__(key, val)
 
     def __setattr__(self, attr, value):
         self.__dict__[attr] = value

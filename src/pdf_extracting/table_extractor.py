@@ -3,7 +3,7 @@ import pathlib
 import pdfplumber
 import pandas as pd
 
-from modules.util.definitions import terminal_handler
+from util.definitions import terminal_handler
 
 current_path = pathlib.Path(__file__).parent
 

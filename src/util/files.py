@@ -1,9 +1,4 @@
-import pathlib
 import re
-
-
-def get_root_path() -> pathlib.Path:
-    return pathlib.Path(__file__).parent.parent.parent.parent
 
 
 def get_filename(abspath: str) -> str:

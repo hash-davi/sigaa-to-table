@@ -5,9 +5,9 @@ import pathlib
 import shutil
 import tempfile
 
-from modules.core.card.card import Card
-from modules.card_handling.converter import converter
-from modules.util.definitions import terminal_handler
+from core.card import Card
+from card_handling import converter
+from util.definitions import terminal_handler
 
 current_path = pathlib.Path(__file__).parent
 

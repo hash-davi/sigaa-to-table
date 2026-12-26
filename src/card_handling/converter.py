@@ -1,9 +1,6 @@
 import json
-import pathlib
 
-from modules.core.card.card import Card
-
-current_path = pathlib.Path(__file__).parent
+from core.card import Card
 
 
 def dict_to_jsonstr(table: dict) -> str:

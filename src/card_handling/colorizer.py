@@ -1,15 +1,13 @@
-import json
 import logging
-import pathlib
 import random
+import json
 import zipfile
 
-from modules.core.card.card import Card
-from modules.card_handling.converter import converter
-from modules.util.definitions import terminal_handler
+from core.card import Card
+from card_handling import converter
+from util.definitions import terminal_handler, DATA_PATH
 
-current_path = pathlib.Path(__file__).parent
-colors_path = current_path / "colors.json"
+colors_path = DATA_PATH / "colors.json"
 
 col_logger = logging.getLogger(__name__)
 col_logger.setLevel(logging.DEBUG)
