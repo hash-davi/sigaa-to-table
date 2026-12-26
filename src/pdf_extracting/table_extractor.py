@@ -20,19 +20,7 @@ def from_sigaa_atestado_de_matricula(path: str) -> list[dict]:
     titlelist: list[str] = []
     codelist: list[list[str]] = []
 
-    tabex_logger.info("Opening PDF file...")
-    with pdfplumber.open(path) as pdf:
-        page = pdf.pages[0]
-        tabex_logger.info("Page 1 loaded successfully")
-        tabex_logger.info(f"Page object: {page}\n")
-
-        tabex_logger.info("Extracting tables from loaded page...")
-        table = page.find_tables()[0].extract()
-        tabex_logger.info("Table 1 extracted successfully")
-        tabex_logger.info(f"Table 1: {table}\n")
-
-        tabex_logger.info("Closing PDF file...")
-    tabex_logger.info("PDF file closed successfully")
+    table = _loadtable(path)
     tabex_logger.info(f"{'-' * 10}\n")
 
     tabex_logger.info("Creating DataFrame from extracted table...")
@@ -47,7 +35,7 @@ def from_sigaa_atestado_de_matricula(path: str) -> list[dict]:
 
     tabex_logger.info("Extracting discipline titles from DataFrame...")
     for i, title in enumerate(tabledf["Componentes Curriculares/Docentes"]):
-        ftitle = "".join(title.split("\n")[:-2])
+        ftitle: str = _format_title(title)
         tabex_logger.info(f"Title {i}: {ftitle}")
 
         titlelist.append(ftitle)
@@ -73,6 +61,38 @@ def from_sigaa_atestado_de_matricula(path: str) -> list[dict]:
     tabex_logger.info(f"{'-' * 20}\n")
 
     return tititups
+
+
+def _format_title(title: str) -> str:
+    tabex_logger.info("Formatting extracted title...")
+    tabex_logger.info(f"Extracted title: {title!r}")
+
+    formatted = title.split("\n")[:-2]
+    formatted = " ".join(formatted).strip().replace("  ", " ")
+
+    tabex_logger.info("Title formatting succeded")
+
+    return formatted
+
+
+def _loadtable(path: str) -> list[list[str | None]]:
+    tabex_logger.info("Opening PDF file...")
+
+    with pdfplumber.open(path) as pdf:
+        page = pdf.pages[0]
+        tabex_logger.info("Page 1 loaded successfully")
+        tabex_logger.info(f"Page object: {page}\n")
+
+        tabex_logger.info("Extracting tables from loaded page...")
+        table = page.find_tables()[0].extract()
+        tabex_logger.info("Table 1 extracted successfully")
+        tabex_logger.info(f"Table 1: {table}\n")
+
+        tabex_logger.info("Closing PDF file...")
+
+    tabex_logger.info("PDF file closed successfully")
+
+    return table
 
 
 # from_sigaa_atestado_de_matricula(str(current_path / "sigaa.pdf"))
