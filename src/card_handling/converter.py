@@ -11,6 +11,10 @@ def dict_to_card(class_dict: dict) -> Card:
     return Card(class_dict)
 
 
+def card_to_dict(class_card: Card) -> dict:
+    return class_card.__dict__
+
+
 def dictlist_to_cardlist(dictlist: list[dict]) -> list[Card]:
     return list(map(dict_to_card, dictlist.copy()))
 
