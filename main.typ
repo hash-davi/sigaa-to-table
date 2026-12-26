@@ -2,7 +2,7 @@
 #import "./src/font.typ": chosen_font
 #import "./src/variables.typ": jsontable, stampsjson
 
-#set text(font: chosen_font) // Set page global font
+#set text(font: chosen_font, size: 10pt) // Set page global font
 #set page(margin: 1.5cm) // Set page global margin value
 
 #let class_info = json(class_data_path + jsontable) // Get class info from json

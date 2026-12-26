@@ -1,1 +1,1 @@
-#let chosen_font = "FantasqueSansM Nerd Font"
+#let chosen_font = "MesloLGL Nerd Font Propo"
